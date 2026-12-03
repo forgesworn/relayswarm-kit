@@ -5,6 +5,8 @@ Swift session signalling and signed-media consumption for
 uses Nostr relays for rendezvous and pairwise NIP-44 for every signal. The
 transport product opens WebRTC data channels using libdatachannel.
 
+**Needs:** Swift on macOS 14+ or iOS 16+ (transport binary macOS arm64 only). Nostr relays chosen by the app, and Nostr keys. No money, no ForgeSworn-hosted server.
+
 `RelaySwarmMedia` verifies application-authorised segment commitments and
 receives bounded, hash-verified media from RelaySwarm browser peers. Current
 source uses the published Rust core for verification and framing, and adds

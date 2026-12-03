@@ -2,6 +2,8 @@
 
 > Swift library for RelaySwarm rendezvous over Nostr, including encrypted WebRTC session descriptions.
 
+Needs: Swift on macOS 14+ or iOS 16+ (transport binary macOS arm64 only). Nostr relays chosen by the app, and Nostr keys. No money, no ForgeSworn-hosted server.
+
 ## Documentation
 
 - [Swift integration](https://github.com/forgesworn/relayswarm-kit/blob/main/README.md): Package setup, signalling and example code.
