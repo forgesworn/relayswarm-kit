@@ -85,3 +85,5 @@ mv "$STAGE/libdatachannel-merged.a" "$OUT/libdatachannel-merged.a"
 mv "$STAGE/DataChannel.provenance" "$OUT/DataChannel.provenance"
 
 echo "checksum: $(swift package compute-checksum "$OUT/DataChannel.xcframework.zip")"
+# A release url for this archive must use https://dl.forgesworn.dev/<project>/<tag>/DataChannel.xcframework.zip,
+# not github.com, so released tags do not name GitHub.

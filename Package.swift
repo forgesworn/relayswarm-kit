@@ -22,7 +22,7 @@ let package = Package(
         .target(name: "RelaySwarmSignalling",
                 dependencies: [.product(name: "P256K", package: "swift-secp256k1")]),
         .binaryTarget(name: "relayswarm_ffiFFI",
-            url: "https://github.com/forgesworn/relayswarm/releases/download/v0.3.0/relayswarm-core.xcframework.zip",
+            url: "https://dl.forgesworn.dev/relayswarm/v0.3.0/relayswarm-core.xcframework.zip",
             checksum: "bc57bcf2b7566bc675af816f9e63c64332354d3cebdb43eb7b2d723d84498f2c"),
         .target(name: "RelaySwarmCore", dependencies: ["relayswarm_ffiFFI"]),
         .target(name: "RelaySwarmMedia", dependencies: ["RelaySwarmSignalling", "RelaySwarmCore"]),
@@ -33,7 +33,9 @@ let package = Package(
             // 14.6, so consuming it by URL would reinstate the deployment
             // target this package declares it does not need. Cutting a
             // release from build/DataChannel.xcframework.zip is what would
-            // let this go back to url/checksum.
+            // let this go back to url/checksum. Point any such url at
+            // https://dl.forgesworn.dev/<project>/<tag>/<file>, not at
+            // github.com, so a released tag never names GitHub.
             path: "build/DataChannel.xcframework"),
         .target(name: "RelaySwarmTransport",
                 dependencies: ["RelaySwarmSignalling", "RelaySwarmMedia", "RelaySwarmCore", "CDataChannel"],
